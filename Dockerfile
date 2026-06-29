@@ -74,4 +74,9 @@ RUN tar -xzvf /tmp/oc.tar.gz -C /usr/bin oc && \
     rm /tmp/oc.tar.gz && \
     chmod +x /usr/bin/oc
 
+COPY oras-${TARGETARCH}.tar.gz /tmp/oras.tar.gz
+RUN tar -xzvf /tmp/oras.tar.gz -C /usr/bin oras && \
+    rm /tmp/oras.tar.gz && \
+    chmod +x /usr/bin/oras
+
 ENTRYPOINT ["/start-clamd.sh"]
